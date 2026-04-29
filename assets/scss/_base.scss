@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $color-background;
+  color: $color-text;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+section {
+  padding: 90px 0;
+}
+
+.btn-primary {
+  background-color: $color-primary;
+  border-color: $color-primary;
+  border-radius: 999px;
+  padding-inline: 28px;
+
+  &:hover {
+    background-color: $color-primary-dark;
+    border-color: $color-primary-dark;
+  }
+}

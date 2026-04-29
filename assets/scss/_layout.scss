@@ -1,0 +1,114 @@
+@use "variables" as *;
+
+.loja-navbar {
+  background-color: rgba(255, 248, 246, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+
+  .nav-link {
+    color: $color-text;
+    font-weight: 500;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+.loja-logo {
+  color: $color-primary-dark;
+  font-weight: 800;
+  font-size: 1.5rem;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.hero {
+  padding: 0;
+  background:
+    radial-gradient(circle at top left, #ffe5eb 0, transparent 35%),
+    $color-background;
+
+  &__tag {
+    display: inline-block;
+    background-color: $color-secondary;
+    color: $color-primary-dark;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  &__title {
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  &__text {
+    font-size: 1.1rem;
+    color: $color-muted;
+    max-width: 520px;
+    margin-bottom: 30px;
+  }
+
+  &__card {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-soft;
+    transform: rotate(2deg);
+
+    img {
+      height: 560px;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 36px;
+
+  span {
+    color: $color-primary;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-weight: 800;
+    margin-top: 8px;
+  }
+
+  p {
+    color: $color-muted;
+  }
+}
+
+.about-section {
+  padding-top: 30px;
+}
+
+.about-box {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  padding: 48px;
+  text-align: center;
+  box-shadow: $shadow-soft;
+
+  h2 {
+    font-weight: 800;
+    color: $color-primary-dark;
+  }
+
+  p {
+    color: $color-muted;
+    max-width: 720px;
+    margin: 16px auto 0;
+  }
+}
