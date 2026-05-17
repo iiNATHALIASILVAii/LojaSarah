@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Produtos | Autentyka</title>
+
+    <link rel="icon" type="image/png" href="../assets/img/logo.png" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <main class="admin-page">
+      <aside class="admin-sidebar">
+        <h1>Autentyka</h1>
+
+        <nav>
+          <a href="./dashboard.html">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+          </a>
+
+          <a href="./produtos.html" class="active">
+            <i class="bi bi-bag-heart"></i>
+            Produtos
+          </a>
+
+          <a href="#">
+            <i class="bi bi-ticket-perforated"></i>
+            Cupons
+          </a>
+        </nav>
+
+        <button class="btn btn-outline-light w-100 mt-auto" id="btnSairAdmin">
+          Sair
+        </button>
+      </aside>
+
+      <section class="admin-content">
+        <div class="admin-header">
+          <div>
+            <span>Gestão da loja</span>
+            <h2>Produtos</h2>
+          </div>
+
+          <a href="../index.html" class="btn btn-outline-secondary">
+            Ver loja
+          </a>
+        </div>
+
+        <div class="admin-panel">
+          <h3>Novo produto</h3>
+
+          <form id="formProdutoAdmin" class="admin-form">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="produtoNome" class="form-label"
+                  >Nome do produto</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="produtoNome"
+                  required
+                />
+              </div>
+
+              <div class="col-md-3">
+                <label for="produtoPreco" class="form-label">Preço</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="produtoPreco"
+                  step="0.01"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div class="col-md-3">
+                <label for="produtoCategoria" class="form-label"
+                  >Categoria</label
+                >
+                <select class="form-select" id="produtoCategoria" required>
+                  <option value="">Selecione</option>
+                  <option value="vestido">Vestido</option>
+                  <option value="blusa">Blusa</option>
+                  <option value="calca">Calça</option>
+                  <option value="acessorio">Acessório</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="produtoTamanhos" class="form-label">
+                  Tamanhos
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="produtoTamanhos"
+                  placeholder="Ex: P, M, G ou 36, 38, 40"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="produtoCores" class="form-label">Cores</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="produtoCores"
+                  placeholder="Ex: Rosa, Preto, Off White"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="produtoMaterial" class="form-label">Material</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="produtoMaterial"
+                  placeholder="Ex: Algodão"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="produtoImagens" class="form-label"
+                  >Imagens do produto</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="produtoImagens"
+                  accept="image/png, image/jpeg, image/jpg, image/webp"
+                  multiple
+                />
+                <small class="text-muted">
+                  A primeira imagem selecionada será usada como capa do produto.
+                </small>
+              </div>
+
+              <div class="col-12">
+                <label for="produtoDescricao" class="form-label"
+                  >Descrição</label
+                >
+                <textarea
+                  class="form-control"
+                  id="produtoDescricao"
+                  rows="3"
+                  placeholder="Descrição do produto"
+                ></textarea>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="produtoAtivo"
+                    checked
+                  />
+                  <label class="form-check-label" for="produtoAtivo">
+                    Produto ativo na loja
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <p class="admin-login__message" id="mensagemProdutoAdmin"></p>
+
+                <button type="submit" class="btn btn-primary">
+                  Cadastrar produto
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel mt-4">
+          <div class="admin-panel__header">
+            <h3>Produtos cadastrados</h3>
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              id="btnAtualizarProdutos"
+            >
+              Atualizar lista
+            </button>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Status</th>
+                  <th class="text-end">Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="tabelaProdutosAdmin">
+                <!-- Produtos entram via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabaseClient.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

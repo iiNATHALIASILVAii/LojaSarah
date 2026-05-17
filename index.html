@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Flor de Algodão | Loja Online</title>
+    <title>Aautentyka | Moda com personalidade</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/logo.png" />
 
     <!-- Bootstrap -->
     <link
@@ -25,7 +27,7 @@
   <body>
     <header class="navbar navbar-expand-lg fixed-top loja-navbar">
       <div class="container">
-        <a class="navbar-brand loja-logo" href="#"> Flor de Algodão </a>
+        <a class="navbar-brand loja-logo" href="#"> Aautentyka </a>
 
         <button
           class="navbar-toggler"
@@ -65,22 +67,22 @@
             <div class="col-lg-6">
               <span class="hero__tag">Nova coleção</span>
               <h1 class="hero__title">
-                Roupas leves, bonitas e com cara de domingo feliz.
+                Vista sua autenticidade todos os dias.
               </h1>
               <p class="hero__text">
-                Monte seu carrinho, escolha suas peças favoritas e finalize seu
-                pedido direto pelo WhatsApp.
+                Na Aautentyka, cada peça é pensada para deixar seu dia mais
+                bonito e seu look mais você.
               </p>
 
               <a href="#produtos" class="btn btn-primary btn-lg">
-                Ver coleção
+                Conhecer coleção
               </a>
             </div>
 
             <div class="col-lg-6">
               <div class="hero__card">
                 <img
-                  src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop"
+                  src="./assets/img/image.png"
                   alt="Arara com roupas"
                   class="img-fluid"
                 />
@@ -131,8 +133,11 @@
       <section id="sobre" class="about-section">
         <div class="container">
           <div class="about-box">
-            <h2>Uma lojinha com carinho em cada detalhe</h2>
-            <p>Essa é uma versão inicial da loja.</p>
+            <h2>Autenticidade em cada peça, carinho em cada detalhe.</h2>
+            <p>
+              Uma curadoria feita para quem ama se vestir com leveza, estilo e
+              personalidade.
+            </p>
           </div>
         </div>
       </section>
@@ -315,11 +320,55 @@
       </div>
     </div>
 
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__content">
+          <div class="footer__brand">
+            <h2>Autentyka</h2>
+            <p>Moda com personalidade para você se vestir do seu jeito.</p>
+          </div>
+
+          <div class="footer__links">
+            <h3>Atendimento</h3>
+
+            <a href="https://wa.me/5599999999999" target="_blank">
+              <i class="bi bi-whatsapp"></i>
+              WhatsApp
+            </a>
+
+            <a
+              href="https://www.instagram.com/aautentikaa?igsh=M3lpMmdzMjR1Z2lq&utm_source=qr"
+              target="_blank"
+            >
+              <i class="bi bi-instagram"></i>
+              Instagram
+            </a>
+
+            <a href="mailto:contato@autentyka.com.br">
+              <i class="bi bi-envelope"></i>
+              contato@aautentyka.com.br
+            </a>
+          </div>
+
+          <div class="footer__info">
+            <h3>Informações</h3>
+            <p>Pedidos finalizados pelo WhatsApp.</p>
+            <p>Consulte disponibilidade, tamanhos e formas de pagamento.</p>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p>&copy; 2026 Aautentyka. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- JS da loja -->
-    <script src="assets/js/produtos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabaseClient.js"></script>
     <script src="assets/js/app.js"></script>
   </body>
 </html>
